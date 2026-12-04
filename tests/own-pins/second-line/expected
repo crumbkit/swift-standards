@@ -1,0 +1,3 @@
+BASE-44 .xcode-version pass
+BASE-44 Package.swift fail
+exit 1

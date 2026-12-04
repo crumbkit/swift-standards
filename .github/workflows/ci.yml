@@ -1,5 +1,5 @@
 # Checks that every rule in profiles/*.md names a concern group from
-# crumbkit/standards' shared list.
+# crumbkit/standards' shared list, and checks profiles/pins.toml.
 name: CI
 
 on:
@@ -37,3 +37,18 @@ jobs:
           path: .standards
           persist-credentials: false
       - run: sh .standards/bin/rule-groups .
+
+  # tests/pins.sh tests bin/pins against its fixtures and checks
+  # profiles/pins.toml, the BASE-44 pins that trew reads. The runner's
+  # python3 reads TOML with tomllib.
+  pins:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read # actions/checkout reads the repository.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: pins
+        run: sh tests/pins.sh

@@ -37,6 +37,15 @@ Every rule names its check. The tiers run from cheapest to most expensive.
 - BASE-6, APP-1 and LIB-2 are `review` rules because no owner check exists.
   They move to `tool` when one ships here.
 
+## Version pins
+
+[profiles/pins.toml](../profiles/pins.toml) says where a project pins its
+language version, as BASE-44 states it: the file, the place in the file and
+the release's shape. BASE-44 has two pins, `.xcode-version` and
+`Package.swift`, and passes only when both hold. trew copies the file into
+each index and judges each pin against the project's files. `bin/pins`
+describes the keys, and the `pins` job in ci.yml runs its tests.
+
 ## Versions
 
 - A rule ID never changes meaning. A withdrawn rule keeps its ID and is
