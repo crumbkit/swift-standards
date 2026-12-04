@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The exact Xcode that .xcode-version names (BASE-12). Its toolchain
+      # The exact Xcode that .xcode-version names (BASE-44). Its toolchain
       # supplies swift and swift-format.
       - name: xcode
         run: sudo xcode-select --switch "/Applications/Xcode_$(cat .xcode-version).app"

@@ -2,7 +2,7 @@
 # (BASE-12). Each ecosystem puts all its updates in one pull request. The
 # 7-day cooldown proposes a release only once it is 7 days old, so a release
 # that is withdrawn soon after publication is never proposed. Dependabot
-# cannot move .xcode-version, so a person raises it.
+# cannot move .xcode-version (BASE-44), so a person raises it.
 version: 2
 updates:
   - package-ecosystem: swift

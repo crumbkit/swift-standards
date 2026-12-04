@@ -26,8 +26,9 @@ Every project follows these rules.
 | BASE-9 | Lay the repository out as one Swift package at the root. Each module is `Sources/<Module>/` and its tests are `Tests/<Module>Tests/`. App code is `Apps/<platform>/`, with code that both platform apps share in `Apps/Shared/`. Scripts are `bin/<step>`. The Xcode project is generated from `project.yml` with XcodeGen, and git ignores the generated project. | drift |
 | BASE-10 | A production `.swift` file has at most 1,000 lines, counting every line. A file over the limit is split by responsibility, or listed as an exception in the map with a correction. Files under `Tests/` have no limit. | drift |
 | BASE-11 | Every dependency in `Package.swift` has a comment line above it that says why the project needs it and names its licence. | drift |
-| BASE-12 | Pin every build input. `.xcode-version` names the exact Xcode version, and CI selects that Xcode. `Package.swift` names its `swift-tools-version`. CI installs each tool at a stated version and pins each GitHub Action to a commit. Dependabot opens a pull request each week that moves the Swift package and GitHub Actions pins. A person raises `.xcode-version` by hand, because Dependabot cannot. | drift for the files, review for the rest |
+| BASE-12 | Pin every build input other than the language version, which BASE-44 pins. CI installs each tool at a stated version and pins each GitHub Action to a commit. Dependabot opens a pull request each week that moves the Swift package and GitHub Actions pins. | review |
 | BASE-13 | The pull-request lane runs the steps in [README.md](../README.md#pull-request-lane) within a time budget that the map's `lanes` decision states. A check that does not fit the budget, such as a full simulator matrix or long UI tests, runs in another lane that the decision also records. | drift for the decision, review for its content |
+| BASE-44 | Pin the language version. `.xcode-version` names an exact Xcode release, such as `27.1`, whose toolchain supplies Swift, and CI selects the Xcode it names. `Package.swift` names its `swift-tools-version`. A person raises `.xcode-version` by hand, because Dependabot cannot. | drift for the files, review for CI |
 
 ## test
 
@@ -96,8 +97,10 @@ Every project follows these rules.
   whole repository.
 - BASE-9: A generated Xcode project leaves no `project.pbxproj` merge
   conflicts, and every target setting can be reviewed as text.
-- BASE-12: An unpinned Xcode or tool changes the build when a new version
-  ships, and a pull request then fails for a change it did not make.
+- BASE-12 and BASE-44: An unpinned Xcode or tool changes the build when a
+  new version ships, and a pull request then fails for a change it did not
+  make. The language version is a rule of its own, so a report shows its
+  result apart from the result of the other pins.
 - BASE-15: An advisory can be published after a dependency is resolved, so
   a check on pull requests alone misses advisories against code already on
   main.
