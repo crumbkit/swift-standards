@@ -1,5 +1,5 @@
-# A workflow that runs the pull-request lane from README.md. A project copies
-# it to .github/workflows/ci.yml, removes the steps whose "Runs when"
+# A workflow that runs the pull-request lane from docs/lanes.md. A project
+# copies it to .github/workflows/ci.yml, removes the steps whose "Runs when"
 # condition it does not meet, replaces each <placeholder>, and records the
 # lanes in its map's `lanes` decision (BASE-13).
 name: CI
