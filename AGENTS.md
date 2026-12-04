@@ -2,8 +2,9 @@
 
 [README.md](README.md) indexes the repository.
 
-- A rule is one table row: its ID, its statement and its check.
-- A rule names the cheapest check tier that can enforce it (README.md).
+- A rule is one table row: its ID, its concern group, its statement and its
+  check ([docs/rules.md](docs/rules.md)).
+- A rule names the cheapest check tier that can enforce it.
 - A rule gives a reason only when the reason is not obvious. Long reasons go
   in the profile's Reasons section.
 - A rule has one home. Other files cite its ID.
@@ -11,8 +12,8 @@
   project that adopts it.
 - Rule IDs are never renumbered. A withdrawn rule stays in its table, marked
   withdrawn.
-- A rule that depends on a toolchain fact cites it in README.md's Toolchain
-  facts, and the fact names its source and the date it was checked.
+- A rule that depends on a toolchain fact cites it in
+  [docs/toolchain.md](docs/toolchain.md), and the fact names its source and the date it was checked.
 - Rules describe general patterns. They never describe the internals of a
   project that adopts them.
 - Write plain declarative sentences with a named subject. A limit says what
