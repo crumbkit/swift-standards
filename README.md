@@ -22,10 +22,11 @@ docs/
 ├── rules.md                     concern groups, check tiers, version pins, versions
 └── toolchain.md                 toolchain facts that rules cite
 .github/workflows/ci.yml         this repository's CI, which checks each rule's group and runs tests/pins.sh
-bin/pins                         checks profiles/pins.toml
+bin/pins                         checks profiles/pins.toml, and judges its pins against a project with --project
 tests/
 ├── pins/                        pins.toml fixtures for tests/pins.sh
-└── pins.sh                      tests bin/pins and checks profiles/pins.toml
+├── pins.sh                      tests bin/pins and checks profiles/pins.toml
+└── pins.expected                the pins this repository's pins.toml names
 AGENTS.md                        rules for editing this repository
 adoption.md                      the swift-standards.toml format
 profiles/

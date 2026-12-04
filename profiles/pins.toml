@@ -2,7 +2,7 @@
 # BASE-44 states it. trew's write-index copies this file into the index it
 # writes, and trew judges each pin against the project's files. BASE-44
 # passes only when both pins hold. bin/pins checks the file and describes
-# its keys.
+# its keys and how each pin reads the release.
 
 [[pin]]
 rule = "BASE-44"
@@ -13,5 +13,6 @@ release = "x.y[.z]"
 [[pin]]
 rule = "BASE-44"
 file = "Package.swift"
+line = "first"
 prefix = "// swift-tools-version:"
 release = "x.y[.z]"
