@@ -46,6 +46,17 @@ examples/
   as `swift-format-library.json`. Using the file adopts none of that
   profile's rules.
 
+## Concern groups
+
+Each rule names one concern group in its table's Group column, such as
+`language-version` or `ui`. The groups come from the shared list in
+[crumbkit/standards](https://github.com/crumbkit/standards), so a report
+can show one concern across every language. This repository's CI runs that
+repository's `bin/rule-groups` at a pinned commit, and fails when a rule
+names no group or names a group the list lacks. To use a new group, add it
+to crumbkit/standards first, then move the pin in
+`.github/workflows/ci.yml`.
+
 ## Pull-request lane
 
 Every project runs these steps on each pull request (BASE-13). CI and the
