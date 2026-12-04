@@ -19,16 +19,21 @@ plan, say the same thing in both.
 README.md                        what the standards are, this index and the profiles
 docs/
 ├── lanes.md                     the pull-request lane, and the scheduled and release checks
-├── rules.md                     concern groups, check tiers, versions
+├── rules.md                     concern groups, check tiers, version pins, versions
 └── toolchain.md                 toolchain facts that rules cite
-.github/workflows/ci.yml         this repository's CI, which checks each rule's group
+.github/workflows/ci.yml         this repository's CI, which checks each rule's group and runs tests/pins.sh
+bin/pins                         checks profiles/pins.toml
+tests/
+├── pins/                        pins.toml fixtures for tests/pins.sh
+└── pins.sh                      tests bin/pins and checks profiles/pins.toml
 AGENTS.md                        rules for editing this repository
 adoption.md                      the swift-standards.toml format
 profiles/
 ├── base.md                      BASE-*  every project
 ├── app.md                       APP-*   SwiftUI apps for iPhone, iPad or Mac
 ├── distribution.md              DIST-*  apps that ship signed builds to people
-└── library.md                   LIB-*   packages that other packages depend on
+├── library.md                   LIB-*   packages that other packages depend on
+└── pins.toml                    where a project pins its language version (BASE-44), which trew reads
 baseline/
 ├── swift-settings.swift         the Swift settings every package target uses
 ├── app.xcconfig                 the build settings every Xcode target uses
