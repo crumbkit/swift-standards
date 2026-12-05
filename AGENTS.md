@@ -13,7 +13,8 @@
 - Rule IDs are never renumbered. A withdrawn rule stays in its table, marked
   withdrawn.
 - A rule that depends on a toolchain fact cites it in
-  [docs/toolchain.md](docs/toolchain.md), and the fact names its source and the date it was checked.
+  [docs/toolchain.md](docs/toolchain.md), and the fact names its source and
+  the date it was checked.
 - Rules describe general patterns. They never describe the internals of a
   project that adopts them.
 - Write plain declarative sentences with a named subject. A limit says what
