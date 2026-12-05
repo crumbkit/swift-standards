@@ -42,7 +42,7 @@ baseline/
 ├── swift-format.json            .swift-format for every project
 └── swift-format-library.json    .swift-format for the sources of a library
 templates/
-├── ci.yml                       a GitHub Actions workflow that runs the lanes below
+├── ci.yml                       a GitHub Actions workflow that runs the lanes in docs/lanes.md
 ├── dependabot.yml               weekly updates of every pin Dependabot can move (BASE-12)
 ├── project.yml                  an XcodeGen spec for an iPhone and Mac app (BASE-9)
 └── xcode-version                the exact Xcode pin, copied to .xcode-version (BASE-44)
