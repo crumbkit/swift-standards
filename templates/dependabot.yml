@@ -1,7 +1,9 @@
-# Dependabot opens the weekly pull requests that move a project's pins
-# (BASE-12). Each ecosystem puts all its updates in one pull request. The
-# 7-day cooldown proposes a release only once it is 7 days old, so a release
-# that is withdrawn soon after publication is never proposed. Dependabot
+# Dependabot opens the pull requests that move a project's pins (BASE-12).
+# Each ecosystem gets one grouped pull request a week for version updates,
+# and one grouped pull request for security updates as soon as an alert is
+# raised (crumbkit/standards repo-standards REPO-2 to REPO-4). The 7-day
+# cooldown proposes a release only once it is 7 days old; it does not apply
+# to security updates. Dependabot
 # cannot move .xcode-version (BASE-44), so a person raises it.
 version: 2
 updates:
@@ -14,6 +16,9 @@ updates:
     groups:
       swift:
         patterns: ["*"]
+      swift-security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -22,4 +27,7 @@ updates:
       default-days: 7
     groups:
       github-actions:
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
         patterns: ["*"]
