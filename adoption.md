@@ -54,3 +54,13 @@ A decision has four fields, and none may be empty:
 - A warning silenced at the code with `@diagnose(..., reason: "...")`, or a
   swift-format rule skipped with an ignore comment and its reason (BASE-5),
   needs no exception. The reason at the code is the record (BASE-2).
+
+## The index
+
+A repository that writes this standard's index with trew's
+`scripts/write-index` passes it two commits. `swift-standards=` is the
+commit that the map's `standards.commit` names. `standards=` is the commit
+of crumbkit/standards that
+[crumbkit/standards' adoption.md](https://github.com/crumbkit/standards/blob/main/adoption.md#1-commit-the-index)
+names: the commit of its `main` branch that the repository reviewed, and the
+same commit in every index the repository holds.
