@@ -21,12 +21,14 @@ docs/
 ├── lanes.md                     the pull-request lane, and the scheduled and release checks
 ├── rules.md                     concern groups, check tiers, version pins, versions
 └── toolchain.md                 toolchain facts that rules cite
-.github/workflows/ci.yml         this repository's CI, which checks each rule's group and runs tests/pins.sh
+.github/workflows/ci.yml         this repository's CI, which checks each rule's group, runs the tests and uploads its compliance report
 bin/pins                         checks profiles/pins.toml, and judges its pins against a project with --project
+scripts/compliance-results.sh    turns CI's job results into the results file of standards.toml's suite gates
 tests/
 ├── own-pins/                    projects that this repository's pins are judged against
 ├── pins/                        pins.toml fixtures for tests/pins.sh
 ├── pins.sh                      tests bin/pins and checks profiles/pins.toml
+├── compliance-results.sh        tests scripts/compliance-results.sh
 └── pins.expected                the pins this repository's pins.toml names
 AGENTS.md                        rules for editing this repository
 adoption.md                      the swift-standards.toml format
