@@ -1,6 +1,6 @@
 # Working on swift-standards
 
-[README.md](README.md) indexes the repository.
+[DOCS.md](DOCS.md) indexes the repository.
 
 - A rule is one table row: its ID, its concern group, its statement and its
   check ([docs/rules.md](docs/rules.md)).

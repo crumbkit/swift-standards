@@ -17,11 +17,13 @@ plan, say the same thing in both.
 
 ```text
 README.md                        what the standards are, this index and the profiles
+DOCS.md                          the index of the docs, which AGENTS.md links
 docs/
 ├── lanes.md                     the pull-request lane, and the scheduled and release checks
 ├── rules.md                     concern groups, check tiers, version pins, versions
 └── toolchain.md                 toolchain facts that rules cite
-.github/workflows/ci.yml         this repository's CI, which checks each rule's group, checks this repository's Python, runs the tests and uploads its compliance report
+.github/workflows/ci.yml         this repository's CI, which checks each rule's group, checks this repository's Python, runs the tests, judges the docs tree and uploads its compliance report
+.github/dependabot.yml           the weekly pull requests that move this repository's pins
 bin/pins                         checks profiles/pins.toml, and judges its pins against a project with --project
 pyproject.toml                   the Python checks of bin/pins, which follow crumbkit/python-standards (python-standards.toml)
 tests/
