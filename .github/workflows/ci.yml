@@ -1,7 +1,7 @@
 # Checks that every rule in profiles/*.md names a concern group from
 # crumbkit/standards' shared list, checks profiles/pins.toml, checks
-# bin/pins as crumbkit/python-standards requires, and judges the docs tree
-# and standards.toml with trew.
+# bin/pins as crumbkit/python-standards requires, runs crumbkit/standards'
+# docs-tree check, and judges standards.toml with trew.
 # `compliance` uploads trew's report of standards.toml from every run on
 # main that is not a pull request.
 name: CI

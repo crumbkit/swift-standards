@@ -58,7 +58,7 @@ checks = ["crumbkit/standards' docs-tree.yml in the `docs-tree` job of .github/w
 [[binding]]
 rule = "REPO-7"
 owners = ["DOCS.md"]
-checks = ["`trew report --gate` in the `standards` job of .github/workflows/ci.yml, on every pull request, and `trew report` in the `compliance` job"]
+checks = ["`trew report --gate` in the `standards` job of .github/workflows/ci.yml, on every pull request"]
 
 # Each doc of the docs tree holds at most the words of its level.
 [[binding]]
